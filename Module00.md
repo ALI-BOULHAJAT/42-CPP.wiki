@@ -1,24 +1,27 @@
 ## Table of content
 
-- [namespaces](https://github.com/ALI-BOULHAJAT/42-CPP/wiki/Module00#namespaces)
-- [stdio streams](https://github.com/qingqingqingli/CPP/wiki/Module00#stdio-streams)
-- [class & instance](https://github.com/qingqingqingli/CPP/wiki/Module00#class--instance)
-- [member attributes & functions](https://github.com/qingqingqingli/CPP/wiki/Module00#member-attributes--functions)
-- [this pointer](https://github.com/qingqingqingli/CPP/wiki/Module00#this-pointer-the-self-keyword)
-- [initialization list](https://github.com/qingqingqingli/CPP/wiki/Module00#initialization-list)
-- [const](https://github.com/qingqingqingli/CPP/wiki/Module00#const)
+Namespace, Stream, Class & Instance, Member Attributes & Functions, non-member Attributes & Functions, This Pointer, Initialization List, Static, Const, Getters and Setters, Class vs. Struct
+
+
+- [Namespaces](https://github.com/ALI-BOULHAJAT/42-CPP/wiki/Module00#namespaces)
+- [Streams](https://github.com/qingqingqingli/CPP/wiki/Module00#stdio-streams)
+- [Class & Instance](https://github.com/qingqingqingli/CPP/wiki/Module00#class--instance)
+- [Member Attributes & Functions](https://github.com/qingqingqingli/CPP/wiki/Module00#member-attributes--functions)
+- [non-member Attributes & Functions](https://github.com/qingqingqingli/CPP/wiki/Module00#non-member-attributes--functions)
+- [This Pointer](https://github.com/qingqingqingli/CPP/wiki/Module00#this-pointer-the-self-keyword)
+- [Initialization List](https://github.com/qingqingqingli/CPP/wiki/Module00#initialization-list)
+- [Const](https://github.com/qingqingqingli/CPP/wiki/Module00#const)
 - [visibility](https://github.com/qingqingqingli/CPP/wiki/Module00#visibility)
 - [encapsulation](https://github.com/qingqingqingli/CPP/wiki/Module00#encapsulation)
 - [class vs struct](https://github.com/qingqingqingli/CPP/wiki/Module00#class-vs-struct)
 - [accessors / getters](https://github.com/qingqingqingli/CPP/wiki/Module00#accessors-getters)
 - [structural vs. physical comparison](https://github.com/qingqingqingli/CPP/wiki/Module00#structural-vs-physical-comparison)
-- [non member attributes & functions](https://github.com/qingqingqingli/CPP/wiki/Module00#non-member-attributes--functions)
 - [pointers to members](https://github.com/qingqingqingli/CPP/wiki/Module00#pointers-to-members)
 - [C++ string](https://github.com/qingqingqingli/CPP/wiki/Module00#c-strings)
 - [difference between std::cin and getline](https://github.com/qingqingqingli/CPP/wiki/Module00#difference-between-stdcin-and-getline)
 - [static attributes & functions within a class](https://github.com/qingqingqingli/CPP/wiki/Module00#static-attributes-and-functions-within-a-class)
 
-### namespaces
+### Namespaces
 
 - **namespaces provides a method for preventing name conflicts in large projects**. It allows you to group symbols that are related together
 
@@ -84,7 +87,7 @@ Muf::gl_var:		[5]
 Muf::f():		[6]
 ```
 
-### stdio streams
+### Streams
 
 - Streams acts as an intermediaries between the programs and the actual IO devices. It frees the programmers from handling the actual devices
 
@@ -115,7 +118,7 @@ Input a word: xx
 You entered: [xx]
 ```
 
-### class & instance
+### Class & Instance
 
 - C++ is an object-oriented programming language. An object is created from a class. Everything in C++ is associated with classes and objects, along with its attributes(```variables```) and methods(```functions```)
 
