@@ -3,9 +3,9 @@
 Namespace, Stream, Class & Instance, Member Attributes & Functions, non-member Attributes & Functions, This Pointer, Initialization List, Static, Const, Getters and Setters, Class vs. Struct
 
 
-- [Namespaces](https://github.com/ALI-BOULHAJAT/42-CPP/wiki/Module00#namespaces)
-- [Streams](https://github.com/qingqingqingli/CPP/wiki/Module00#stdio-streams)
-- [Class & Instance](https://github.com/qingqingqingli/CPP/wiki/Module00#class--instance)
+- [Namespaces](https://github.com/ALI-BOULHAJAT/42-CPP/wiki/Module00#Namespaces)
+- [Streams](https://github.com/qingqingqingli/CPP/wiki/Module00#Streams)
+- [Class & Instance](https://github.com/qingqingqingli/CPP/wiki/Module00#Class--Instance)
 - [Member Attributes & Functions](https://github.com/qingqingqingli/CPP/wiki/Module00#member-attributes--functions)
 - [non-member Attributes & Functions](https://github.com/qingqingqingli/CPP/wiki/Module00#non-member-attributes--functions)
 - [This Pointer](https://github.com/qingqingqingli/CPP/wiki/Module00#this-pointer-the-self-keyword)
@@ -190,7 +190,7 @@ Constructor called
 Destructor called
 ```
 
-### member attributes & functions
+### Member Attributes & Functions
 
 - A member function of a class is a function that has its definition or its prototype within the class definition like any other variable. It operates on any object of the class of which it is a member, and has access to all the members of a class for that object.
 
@@ -198,7 +198,154 @@ Destructor called
 
 > An example of class and member functions ([source link](https://www.tutorialspoint.com/cplusplus/cpp_class_member_functions.htm))
 
-[![member_function](https://github.com/qingqingqingli/CPP/blob/main/images/member_function.png)](https://github.com/qingqingqingli/CPP/wiki/Module00)
+### non member Attributes & Functions
+
+- ```Member``` attributes / functions are present inside of a class. It means that the class needs to be instantiated, in order to use this attribute / function. Each attribute will be different in each instance
+
+- ```Non member``` variables and functions exist at the class level, and not at the instance level
+
+- Another terminology:
+	- ```Instance``` variables / functions refers to ```member``` attributes / functions
+	- ```Class``` variables / functions refers to ```non member``` attributes / functions
+
+> An algorithm on whether to choose member function or non member function, created by Scott Meyers ([source link](https://www.drdobbs.com/cpp/how-non-member-functions-improve-encapsu/184401197))
+
+``` C
+if (f needs to be virtual)
+   make f a member function of C;
+else if (f is operator>> or operator<<)
+   {
+   make f a non-member function;
+   if (f needs access to non-public members of C)
+      make f a friend of C;
+   }
+else if (f needs type conversions on its left-most argument)
+   {
+   make f a non-member function;
+   if (f needs access to non-public members of C)
+      make f a friend of C;
+   }
+else if (f can be implemented via C public interface)
+   make f a non-member function;
+else
+   make f a member function of C;
+```
+
+> Example of non member attributes / functions
+
+- *Sample.class.hpp*
+
+```C++
+#ifndef SAMPLE_CLASS_H
+# define SAMPLE_CLASS_H
+
+class Sample {
+
+public:
+
+	Sample(void);
+	~Sample(void);
+
+	// non member function
+	// when the function does not have anything to do with the other class
+	// functions, but you want it to be part of the class
+	static int getNbInst(void);
+
+private:
+
+	// non member attribute
+	// number of instances: this information only makes sense at the class level
+	static int _nbInst;
+
+};
+
+#endif
+```
+
+- *Sample.class.cpp*
+
+```C++
+#include <iostream>
+#include "Sample.class.hpp"
+
+Sample::Sample(void)
+{
+	std::cout << "Constructor called" << std::endl;
+	Sample::_nbInst += 1;
+
+	return;
+}
+
+Sample::~Sample(void)
+{
+	std::cout << "Destructor called" << std::endl;
+	Sample::_nbInst -= 1;
+	return;
+}
+
+// With member function, CPP will pass as a parameter, an instance of your class
+// so this-> can be used
+
+// this pointer is not passed for a non member function, so you can't
+// use this-> here
+int	Sample::getNbInst(void)
+{
+	return Sample::_nbInst;
+}
+
+// this is the only way to initialise a non member attribute (static attribute)
+// this is initialised without an instance being created
+int	Sample::_nbInst = 0;
+```
+
+- *main.cpp*
+
+```C++
+#include <iostream>
+#include "Sample.class.hpp"
+
+void f0(void)
+{
+	Sample instance;
+
+	std::cout << "Number of instances = " << instance.getNbInst() << std::endl;
+
+	return;
+}
+
+void f1(void)
+{
+	Sample instance;
+
+	std::cout << "Number of instances = " << instance.getNbInst() << std::endl;
+	f0();
+
+	return;
+}
+
+int main(void)
+{
+	std::cout << "Number of instances = " << Sample::getNbInst() << std::endl;
+	f1();
+	std::cout << "Number of instances = " << Sample::getNbInst() << std::endl;
+
+	return 0;
+}
+```
+
+> *Output*
+
+```Shell
+Number of instances = 0
+Constructor called
+Number of instances = 1
+Constructor called
+Number of instances = 2
+Destructor called
+Destructor called
+Number of instances = 0
+```
+
 
 ### this pointer (the self keyword)
 
@@ -818,154 +965,6 @@ instance 1 and instance 1 are structurally equal
 instance 1 and instance 2 are structurally equal
 Destructor called
 Destructor called
-```
-
-### non member attributes & functions
-
-- ```Member``` attributes / functions are present inside of a class. It means that the class needs to be instantiated, in order to use this attribute / function. Each attribute will be different in each instance
-
-- ```Non member``` variables and functions exist at the class level, and not at the instance level
-
-- Another terminology:
-	- ```Instance``` variables / functions refers to ```member``` attributes / functions
-	- ```Class``` variables / functions refers to ```non member``` attributes / functions
-
-> An algorithm on whether to choose member function or non member function, created by Scott Meyers ([source link](https://www.drdobbs.com/cpp/how-non-member-functions-improve-encapsu/184401197))
-
-``` C
-if (f needs to be virtual)
-   make f a member function of C;
-else if (f is operator>> or operator<<)
-   {
-   make f a non-member function;
-   if (f needs access to non-public members of C)
-      make f a friend of C;
-   }
-else if (f needs type conversions on its left-most argument)
-   {
-   make f a non-member function;
-   if (f needs access to non-public members of C)
-      make f a friend of C;
-   }
-else if (f can be implemented via C public interface)
-   make f a non-member function;
-else
-   make f a member function of C;
-```
-
-> Example of non member attributes / functions
-
-- *Sample.class.hpp*
-
-```C++
-#ifndef SAMPLE_CLASS_H
-# define SAMPLE_CLASS_H
-
-class Sample {
-
-public:
-
-	Sample(void);
-	~Sample(void);
-
-	// non member function
-	// when the function does not have anything to do with the other class
-	// functions, but you want it to be part of the class
-	static int getNbInst(void);
-
-private:
-
-	// non member attribute
-	// number of instances: this information only makes sense at the class level
-	static int _nbInst;
-
-};
-
-#endif
-```
-
-- *Sample.class.cpp*
-
-```C++
-#include <iostream>
-#include "Sample.class.hpp"
-
-Sample::Sample(void)
-{
-	std::cout << "Constructor called" << std::endl;
-	Sample::_nbInst += 1;
-
-	return;
-}
-
-Sample::~Sample(void)
-{
-	std::cout << "Destructor called" << std::endl;
-	Sample::_nbInst -= 1;
-	return;
-}
-
-// With member function, CPP will pass as a parameter, an instance of your class
-// so this-> can be used
-
-// this pointer is not passed for a non member function, so you can't
-// use this-> here
-int	Sample::getNbInst(void)
-{
-	return Sample::_nbInst;
-}
-
-// this is the only way to initialise a non member attribute (static attribute)
-// this is initialised without an instance being created
-int	Sample::_nbInst = 0;
-```
-
-- *main.cpp*
-
-```C++
-#include <iostream>
-#include "Sample.class.hpp"
-
-void f0(void)
-{
-	Sample instance;
-
-	std::cout << "Number of instances = " << instance.getNbInst() << std::endl;
-
-	return;
-}
-
-void f1(void)
-{
-	Sample instance;
-
-	std::cout << "Number of instances = " << instance.getNbInst() << std::endl;
-	f0();
-
-	return;
-}
-
-int main(void)
-{
-	std::cout << "Number of instances = " << Sample::getNbInst() << std::endl;
-	f1();
-	std::cout << "Number of instances = " << Sample::getNbInst() << std::endl;
-
-	return 0;
-}
-```
-
-> *Output*
-
-```Shell
-Number of instances = 0
-Constructor called
-Number of instances = 1
-Constructor called
-Number of instances = 2
-Destructor called
-Destructor called
-Number of instances = 0
 ```
 
 ### pointers to members
