@@ -1,6 +1,6 @@
 ## Table of content
 
-- [namespaces](https://github.com/qingqingqingli/CPP/wiki/Module00#namespaces)
+- [namespaces](https://github.com/ALI-BOULHAJAT/42-CPP/wiki/Module00#namespaces)
 - [stdio streams](https://github.com/qingqingqingli/CPP/wiki/Module00#stdio-streams)
 - [class & instance](https://github.com/qingqingqingli/CPP/wiki/Module00#class--instance)
 - [member attributes & functions](https://github.com/qingqingqingli/CPP/wiki/Module00#member-attributes--functions)
