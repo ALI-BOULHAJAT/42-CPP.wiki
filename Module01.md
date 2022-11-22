@@ -1,13 +1,13 @@
 ## Table of content
 
-- [New and Delete](https://github.com/qingqingqingli/CPP/wiki/Module01#new-and-delete)
-- [Stack vs Heap memory](https://github.com/qingqingqingli/CPP/wiki/Module01#stack-vs-heap-memory)
-- [Pointers](https://github.com/qingqingqingli/CPP/wiki/Module01#pointers)
-- [References](https://github.com/qingqingqingli/CPP/wiki/Module01#references)
-- [Lifetime](https://github.com/qingqingqingli/CPP/wiki/Module01#lifetime)
-- [Scope](https://github.com/qingqingqingli/CPP/wiki/Module01#scope)
-- [File Streams](https://github.com/qingqingqingli/CPP/wiki/Module01#file-streams)
-- [Resources](https://github.com/qingqingqingli/CPP/wiki/Module01#resources)
+- [New and Delete](https://github.com/ALI-BOULHAJAT/42-CPP/wiki/Module01#new-and-delete)
+- [Stack vs Heap memory](https://github.com/ALI-BOULHAJAT/42-CPP/wiki/Module01#stack-vs-heap-memory)
+- [Pointers](https://github.com/ALI-BOULHAJAT/42-CPP/wiki/Module01#pointers)
+- [References](https://github.com/ALI-BOULHAJAT/42-CPP/wiki/Module01#references)
+- [Lifetime](https://github.com/ALI-BOULHAJAT/42-CPP/wiki/Module01#lifetime)
+- [Scope](https://github.com/ALI-BOULHAJAT/42-CPP/wiki/Module01#scope)
+- [File Streams](https://github.com/ALI-BOULHAJAT/42-CPP/wiki/Module01#file-streams)
+- [Resources](https://github.com/ALI-BOULHAJAT/42-CPP/wiki/Module01#resources)
 
 
 ### New and Delete
