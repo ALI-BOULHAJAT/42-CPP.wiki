@@ -99,7 +99,7 @@ public:
 
 > Effect of the base class specifier on the accessibility of inherited members
 
-[![access_specifier](https://github.com/ALI-BOULHAJAT/readme_img/blob/master/access_specifier.png)]
+![access_specifier](https://github.com/ALI-BOULHAJAT/readme_img/blob/master/access_specifier.png)
 
 - In summary, you need to consider two aspects when defining a hierarchy of classes: **the access specifiers for the members of each class**, and **the base class access specifier in each derived class**
 
@@ -109,7 +109,7 @@ public:
 
 > An example of multiple inheritance
 
-[![multiple_inheirtance](https://github.com/ALI-BOULHAJAT/readme_img/blob/master/multiple_inheritance.png)]
+![multiple_inheirtance](https://github.com/ALI-BOULHAJAT/readme_img/blob/master/multiple_inheritance.png)
 
 ```C++
 class CerealPack : public Carton, public Contents
@@ -132,11 +132,11 @@ class CerealPack : public Carton, public Contents
 
 - The solution to this problem is ‘virtual’ keyword. We make the classes ‘Faculty’ and ‘Student’ as virtual base classes to avoid two copies of ‘Person’ in ‘TA’ class.
 
-[![diamond_problem](https://github.com/qingqingqingli/CPP/blob/main/images/diamond_problem.png)](https://github.com/qingqingqingli/CPP/wiki/Module03)
+![diamond_problem](https://github.com/ALI-BOULHAJAT/readme_img/blob/master/diamond_problem.png)
 
 - How does virtual solve the diamond problem? Virtual inheritance means that there will be only 1 instance of the base A class not 2. ([source](https://stackoverflow.com/questions/2659116/how-does-virtual-inheritance-solve-the-diamond-multiple-inheritance-ambiguit))
 
-[![virtual](https://github.com/qingqingqingli/CPP/blob/main/images/virtual.png)](https://github.com/qingqingqingli/CPP/wiki/Module03)
+![virtual](https://github.com/ALI-BOULHAJAT/readme_img/blob/master/virtual.png)
 
 ---
 ### resources
