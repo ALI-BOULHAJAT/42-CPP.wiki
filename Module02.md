@@ -1,5 +1,5 @@
 ## Table of content
-- [Ad-hoc polymorphism / function overload](https://github.com/ALI-BOULHAJAT/42-CPP/wiki/Module02#ad-hoc-polymorphism-function-overloading)
+- [Ad-hoc polymorphism / function overload](https://github.com/ALI-BOULHAJAT/42-CPP/wiki/Module02#ad-hoc-polymorphism--function-overload)
 - [Operators overload](https://github.com/ALI-BOULHAJAT/42-CPP/wiki/Module02#operator-overload)
 - [Canonical classes](https://github.com/ALI-BOULHAJAT/42-CPP/wiki/Module02#canonical-form)
 - [Copy constructor](https://github.com/ALI-BOULHAJAT/42-CPP/wiki/Module02#copy-constructor)
