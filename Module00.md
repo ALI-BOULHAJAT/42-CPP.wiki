@@ -188,7 +188,7 @@ Destructor called
 
 > An example of class and member functions ([source link](https://www.tutorialspoint.com/cplusplus/cpp_class_member_functions.htm))
 
-### non member Attributes & Functions
+### non-member Attributes & Functions
 
 - ```Member``` attributes / functions are present inside of a class. It means that the class needs to be instantiated, in order to use this attribute / function. Each attribute will be different in each instance
 
@@ -337,7 +337,7 @@ Number of instances = 0
 ```
 
 
-### this pointer (the self keyword)
+### this Pointer (the self keyword)
 
 - In C++, each object gets its own copy of data members and all objects share a single copy of member functions. To refer to your current instance, use the special instance pointer ```this```.
 
@@ -420,7 +420,7 @@ Member function bar called
 Destructor called
 ```
 
-### initialization list
+### Initialization List
 
 - Initialization list is used in initializing the data members of a class. The list of members to be initialized is indicated with constructor as a ```comma-separated list``` followed by a colon
 
@@ -492,7 +492,7 @@ this->a3 = 4.2
 Destructor called
 ```
 
-### const
+### Const
 
 - Variables declared with ```const``` added become constants and cannot be altered by the program
 
@@ -585,7 +585,7 @@ this->qd = 42
 Destructor called
 ```
 
-### getters
+### Getters
 
 * An accessor is a member function that allows someone to retrieve the contents of a protected data member
 	* The accessor must have the ```same type``` as the returned variable
@@ -690,7 +690,7 @@ instance.getFoo() = 42
 Destructor called
 ```
 
-### class vs struct
+### Class vs Struct
 
 - A class can also contain functions (called ```methods``` in C++). The member attributes and methods are hidden from the outside world, unless their declaration follows a public label
 
