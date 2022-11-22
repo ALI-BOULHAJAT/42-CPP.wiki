@@ -7,10 +7,8 @@
 - [interface & pure virtual functions](https://github.com/ALI-BOULHAJAT/42-CPP/wiki/Module04#interface--pure-virtual-functions-virtual-keyword---0)
 - [shallow vs deep Copies](https://github.com/ALI-BOULHAJAT/42-CPP/wiki/Module04#shallow-vs-deep-copies)
 - [copy constructor](https://github.com/ALI-BOULHAJAT/42-CPP/wiki/Module04#copy-constructor)
-- [coplien form](https://github.com/ALI-BOULHAJAT/42-CPP/wiki/Module04#coplien-form)
 - [virtual member function](https://github.com/ALI-BOULHAJAT/42-CPP/wiki/Module04#virtual-member-function)
 - [virtual destructor](https://github.com/ALI-BOULHAJAT/42-CPP/wiki/Module04#virtual-destructor)
-- [label virtual](https://github.com/ALI-BOULHAJAT/42-CPP/wiki/Module04#label-virtual)
 - [resources](https://github.com/ALI-BOULHAJAT/42-CPP/wiki/Module04#resources)
 
 
@@ -246,7 +244,7 @@ There are three ways to define operator overloading:
 - You cannot change the precedence of an operator.
 - An overloaded operator cannot have default arguments.
 
-### Polymorphism (多态)
+### Polymorphism
 
 - The word means having many forms. It is the ability of a message(function / operator) to be displayed in more than one form. In C++, an operator or function can be given different meanings or functions.
 
@@ -295,10 +293,6 @@ There are three ways to define operator overloading:
 - The best practice is to use assignation operation inside the copy constructor, so there's no duplication
 - It is important to remember that the copy constructor is a constructor : it initialises data i.e you have to initialise const attributes and call parent classes' constructors in it. Don't remember to initialise values.
 
-### coplien form
-
-- Coplien's form should always include a constructor that takes in no parameter. So if one class can only need to instantiated with parameters, That means either the default constructor must be private, or it must be declared but non-implemented, to comply with Coplien's form.
-
 ### virtual member function
 - [What is a virtual member function?](http://www.cs.technion.ac.il/users/yechiel/c++-faq/overview-virtual-fns.html)
 
@@ -324,10 +318,6 @@ Confused? Here's a simplified rule of thumb that usually protects you and usuall
 Note: in a derived class, if your base class has a virtual destructor, your own destructor is automatically virtual. You might need an explicitly defined destructor for other reasons, but there's no need to redeclare a destructor simply to make sure it is virtual. No matter whether you declare it with the virtual keyword, declare it without the virtual keyword, or don't declare it at all, it's still virtual.
 
 BTW, if you're interested, here are the mechanical details of why you need a virtual destructor when someone says delete using a Base pointer that's pointing at a Derived object. When you say delete p, and the class of p has a virtual destructor, the destructor that gets invoked is the one associated with the type of the object *p, not necessarily the one associated with the type of the pointer.
-
-### label virtual
-
-- If a function/constructor is virtual in the base class, it's a better practice to label the same function / constructor virtual, to provide more visibilities.
 
 ### resources
 - [operator overloading](https://condor.depaul.edu/ntomuro/courses/262/notes/lecture3.html)
