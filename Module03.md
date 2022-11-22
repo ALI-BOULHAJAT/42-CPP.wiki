@@ -68,7 +68,7 @@ public:
 
 > base class and derived class
 
-[![derived_class](https://github.com/ALI-BOULHAJAT/readme_img/blob/master/derived_class.png)]
+![derived_class](https://github.com/ALI-BOULHAJAT/readme_img/blob/master/derived_class.png)
 
 
 ### access specifier (base class & class members)
